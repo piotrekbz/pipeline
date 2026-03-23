@@ -2,7 +2,7 @@ import sqlite3
 import pandas as pd
 
 def load(df):
-    conn = sqlite3.connect()
+    conn = sqlite3.connect('data/ecommerce.db')
     df.to_sql('transactions' , conn , if_exists='replace', index= False )
 
     revenue_by_country = df.groupby('Country')['Revenue'].sum().reset_index()
